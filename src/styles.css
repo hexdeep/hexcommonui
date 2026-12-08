@@ -1,3 +1,5 @@
+@source ".";
+
 /* Default semantic palette. Products can override these variables after this
    stylesheet to keep their own accent and supporting-text colours. */
 :root {

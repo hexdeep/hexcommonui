@@ -6,25 +6,23 @@ This repository intentionally contains no application API calls, router
 integration, Tauri APIs, account state, translations, or product-specific
 icons. Consumers provide their own text, icons, and actions through props.
 
-## Local development
+## Using HexUI
 
-The applications use a local package link while HexUI is not published:
+Declare the GitHub dependency in your application's `package.json` and
+replace `COMMIT_SHA` with the full commit hash to install:
 
 ```json
-"@hexdeep/ui": "link:../hexui"
+"@hexdeep/ui": "github:hexdeep/hexcommonui#COMMIT_SHA"
 ```
 
-Install HexUI's dependencies once, then install dependencies from each consumer
-after cloning the sibling repositories:
+Run `pnpm install` in the application and commit its lockfile. To upgrade
+HexUI, update the commit hash and regenerate that lockfile.
 
-```sh
-cd /path/to/hexui && pnpm install
-```
-Import the package stylesheet and register its source with Tailwind 4:
+Import the package stylesheet alongside Tailwind 4. HexUI's stylesheet
+registers its own component source files:
 
 ```css
 @import '@hexdeep/ui/styles.css';
-@source '../../hexui/src';
 ```
 
 `styles.css` provides semantic accent variables with indigo defaults. A product
