@@ -157,10 +157,10 @@ export function AppDialog({
               >
                 <header className={headerClass}>
                   {titleBar}
-                  <Tabs.List aria-label={tabs.ariaLabel ?? title} className="flex min-w-0 gap-1 overflow-x-auto px-5 pb-2">
+                  <Tabs.List aria-label={tabs.ariaLabel ?? title} className="flex min-w-0 gap-1 overflow-x-auto px-5">
                     {tabs.items.map((tab) => (
                       <Tabs.Trigger key={tab.value} value={tab.value} disabled={tab.disabled}
-                        className="shrink-0 whitespace-nowrap rounded-md border border-transparent px-3 py-1.5 text-sm font-medium
+                        className="shrink-0 whitespace-nowrap rounded-t-md border border-transparent px-3 py-1.5 text-sm font-medium
                           text-[var(--hexui-text-secondary)] data-[state=inactive]:enabled:hover:text-neutral-900
                           data-[state=active]:border-[var(--hexui-accent-border)] data-[state=active]:bg-[var(--hexui-accent-soft)] data-[state=active]:text-[var(--hexui-accent-text)]
                           focus-visible:outline focus-visible:-outline-offset-2 focus-visible:outline-[var(--hexui-accent-solid)] disabled:opacity-40
