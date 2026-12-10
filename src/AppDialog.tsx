@@ -87,7 +87,7 @@ export function AppDialog({
 }: AppDialogProps) {
   const contentRef = useRef<HTMLDivElement>(null)
   const titleBar = (
-    <div className="flex min-w-0 items-center justify-between gap-2 px-5 py-4">
+    <div className={`flex min-w-0 items-center justify-between gap-2 px-5 pt-4 ${tabs ? 'pb-2' : 'pb-4'}`}>
       {titleContent ?? <Dialog.Title className="min-w-0 break-words text-base font-medium">{title}</Dialog.Title>}
       <Dialog.Close data-dialog-close className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-neutral-400 hover:bg-neutral-100 hover:text-neutral-700 dark:hover:bg-neutral-800 dark:hover:text-neutral-200">
         <HexIcon name="close" width={16} height={16} />
@@ -157,10 +157,16 @@ export function AppDialog({
               >
                 <header className={headerClass}>
                   {titleBar}
-                  <Tabs.List aria-label={tabs.ariaLabel ?? title} className="flex min-w-0 gap-1 overflow-x-auto px-5">
+                  <Tabs.List aria-label={tabs.ariaLabel ?? title} className="flex min-w-0 gap-1 overflow-x-auto px-5 pb-2">
                     {tabs.items.map((tab) => (
                       <Tabs.Trigger key={tab.value} value={tab.value} disabled={tab.disabled}
-                        className="shrink-0 whitespace-nowrap rounded-t-md border-b-2 border-transparent px-3 py-2 text-sm text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline focus-visible:-outline-offset-2 focus-visible:outline-[var(--hexui-accent-solid)] disabled:opacity-40 data-[state=active]:border-[var(--hexui-accent-solid)] data-[state=active]:font-medium data-[state=active]:text-[var(--hexui-accent-text)] dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-neutral-100 dark:focus-visible:outline-[var(--hexui-accent-solid-dark)] dark:data-[state=active]:border-[var(--hexui-accent-solid-dark)] dark:data-[state=active]:text-[var(--hexui-accent-text-dark)]">
+                        className="shrink-0 whitespace-nowrap rounded-md border border-transparent px-3 py-1.5 text-sm font-medium
+                          text-[var(--hexui-text-secondary)] data-[state=inactive]:enabled:hover:text-neutral-900
+                          data-[state=active]:border-[var(--hexui-accent-border)] data-[state=active]:bg-[var(--hexui-accent-soft)] data-[state=active]:text-[var(--hexui-accent-text)]
+                          focus-visible:outline focus-visible:-outline-offset-2 focus-visible:outline-[var(--hexui-accent-solid)] disabled:opacity-40
+                          dark:text-[var(--hexui-text-secondary-dark)] dark:data-[state=inactive]:enabled:hover:text-neutral-100
+                          dark:data-[state=active]:border-[var(--hexui-accent-border-dark)] dark:data-[state=active]:bg-[var(--hexui-accent-soft-dark)] dark:data-[state=active]:text-[var(--hexui-accent-text-dark)]
+                          dark:focus-visible:outline-[var(--hexui-accent-solid-dark)]">
                         {tab.label}
                       </Tabs.Trigger>
                     ))}
