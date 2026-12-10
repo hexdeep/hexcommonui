@@ -160,11 +160,11 @@ export function AppDialog({
                   <Tabs.List aria-label={tabs.ariaLabel ?? title} className="flex min-w-0 gap-1 overflow-x-auto px-5">
                     {tabs.items.map((tab) => (
                       <Tabs.Trigger key={tab.value} value={tab.value} disabled={tab.disabled}
-                        className="shrink-0 whitespace-nowrap rounded-t-md border border-transparent px-3 py-1.5 text-sm font-medium
+                        className="shrink-0 whitespace-nowrap rounded-t-md border border-neutral-200 px-3 py-1.5 text-sm font-medium
                           text-[var(--hexui-text-secondary)] data-[state=inactive]:enabled:hover:text-neutral-900
                           data-[state=active]:border-[var(--hexui-accent-border)] data-[state=active]:bg-[var(--hexui-accent-soft)] data-[state=active]:text-[var(--hexui-accent-text)]
                           focus-visible:outline focus-visible:-outline-offset-2 focus-visible:outline-[var(--hexui-accent-solid)] disabled:opacity-40
-                          dark:text-[var(--hexui-text-secondary-dark)] dark:data-[state=inactive]:enabled:hover:text-neutral-100
+                          dark:border-neutral-700 dark:text-[var(--hexui-text-secondary-dark)] dark:data-[state=inactive]:enabled:hover:text-neutral-100
                           dark:data-[state=active]:border-[var(--hexui-accent-border-dark)] dark:data-[state=active]:bg-[var(--hexui-accent-soft-dark)] dark:data-[state=active]:text-[var(--hexui-accent-text-dark)]
                           dark:focus-visible:outline-[var(--hexui-accent-solid-dark)]">
                         {tab.label}
