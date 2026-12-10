@@ -89,7 +89,7 @@ export function AppDialog({
   const titleBar = (
     <div className="flex min-w-0 items-center justify-between gap-2 px-5 py-4">
       {titleContent ?? <Dialog.Title className="min-w-0 break-words text-base font-medium">{title}</Dialog.Title>}
-      <Dialog.Close className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-neutral-400 hover:bg-neutral-100 hover:text-neutral-700 dark:hover:bg-neutral-800 dark:hover:text-neutral-200">
+      <Dialog.Close data-dialog-close className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-neutral-400 hover:bg-neutral-100 hover:text-neutral-700 dark:hover:bg-neutral-800 dark:hover:text-neutral-200">
         <HexIcon name="close" width={16} height={16} />
       </Dialog.Close>
     </div>
@@ -176,7 +176,7 @@ export function AppDialog({
               <header className={headerClass}>{titleBar}</header>
               <div className={bodyClass}>{children}</div>
             </>}
-            {footer && <div className="flex shrink-0 flex-wrap justify-end gap-2 border-t border-neutral-100 px-5 py-3 dark:border-neutral-800">{footer}</div>}
+            {footer && <div data-dialog-footer className="flex shrink-0 flex-wrap justify-end gap-2 border-t border-neutral-100 px-5 py-3 dark:border-neutral-800">{footer}</div>}
         </AppDialogContent>
       </Dialog.Portal>
     </Dialog.Root>
