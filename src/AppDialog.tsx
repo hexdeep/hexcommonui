@@ -1,6 +1,22 @@
 import { useRef, type ComponentPropsWithoutRef, type ReactNode, type Ref } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
+import * as Tabs from '@radix-ui/react-tabs'
 import { HexIcon } from './HexIcon'
+
+export type AppDialogTab = {
+  value: string
+  label: ReactNode
+  content: ReactNode
+  disabled?: boolean
+}
+
+export type AppDialogTabs = {
+  items: readonly AppDialogTab[]
+  ariaLabel?: string
+} & (
+  | { value: string; onValueChange: (value: string) => void; defaultValue?: never }
+  | { defaultValue?: string; onValueChange?: (value: string) => void; value?: never }
+)
 
 type AppDialogProps = {
   /** Plain title used by ordinary dialogs. */
@@ -11,7 +27,6 @@ type AppDialogProps = {
    * node so the custom header retains Radix's accessible title semantics.
    */
   titleContent?: ReactNode
-  children: ReactNode
   footer?: ReactNode
   onClose: () => void
   className?: string
@@ -20,7 +35,10 @@ type AppDialogProps = {
   drawer?: boolean
   /** Close when the dimmed backdrop is pressed. Defaults to true. */
   closeOnOverlayClick?: boolean
-}
+} & (
+  | { children: ReactNode; tabs?: never }
+  | { tabs: AppDialogTabs; children?: never }
+)
 
 type AppDialogContentProps = ComponentPropsWithoutRef<typeof Dialog.Content> & {
   /** Internal layout hook used by AppDialog; ordinary consumers need none. */
@@ -59,6 +77,7 @@ export function AppDialog({
   title,
   titleContent,
   children,
+  tabs,
   footer,
   onClose,
   className = 'w-[36rem]',
@@ -67,6 +86,16 @@ export function AppDialog({
   closeOnOverlayClick = true,
 }: AppDialogProps) {
   const contentRef = useRef<HTMLDivElement>(null)
+  const titleBar = (
+    <div className="flex min-w-0 items-center justify-between gap-2 px-5 py-4">
+      {titleContent ?? <Dialog.Title className="min-w-0 break-words text-base font-medium">{title}</Dialog.Title>}
+      <Dialog.Close className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-neutral-400 hover:bg-neutral-100 hover:text-neutral-700 dark:hover:bg-neutral-800 dark:hover:text-neutral-200">
+        <HexIcon name="close" width={16} height={16} />
+      </Dialog.Close>
+    </div>
+  )
+  const headerClass = 'shrink-0 border-b border-neutral-100 dark:border-neutral-800'
+  const bodyClass = `min-h-0 overflow-y-auto ${bodyClassName}`
 
   return (
     <Dialog.Root open onOpenChange={(open) => !open && onClose()}>
@@ -116,13 +145,37 @@ export function AppDialog({
           className={`flex max-h-[calc(100vh-2rem)] max-w-full flex-col overflow-hidden rounded-lg bg-white shadow-lg ring-1 ring-inset ring-neutral-200 dark:bg-neutral-900 dark:ring-neutral-800 ${drawer ? 'max-md:!w-full max-md:max-h-[85dvh] max-md:rounded-t-2xl max-md:rounded-b-none max-md:border-x-0 max-md:border-b-0' : ''} ${className}`}
         >
             {drawer && <div aria-hidden className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-neutral-300 dark:bg-neutral-600 md:hidden" />}
-            <div className="flex shrink-0 items-center justify-between border-b border-neutral-100 px-5 py-4 dark:border-neutral-800">
-              {titleContent ?? <Dialog.Title className="text-base font-medium">{title}</Dialog.Title>}
-              <Dialog.Close className="inline-flex h-8 w-8 items-center justify-center rounded-md text-neutral-400 hover:bg-neutral-100 hover:text-neutral-700 dark:hover:bg-neutral-800 dark:hover:text-neutral-200">
-                <HexIcon name="close" width={16} height={16} />
-              </Dialog.Close>
-            </div>
-            <div className={`min-h-0 overflow-y-auto ${bodyClassName}`}>{children}</div>
+            {tabs ? (
+              <Tabs.Root
+                value={tabs.value}
+                defaultValue={tabs.value === undefined
+                  ? tabs.defaultValue ?? tabs.items.find((tab) => !tab.disabled)?.value
+                  : undefined}
+                onValueChange={tabs.onValueChange}
+                activationMode="manual"
+                className="flex min-h-0 min-w-0 flex-1 flex-col"
+              >
+                <header className={headerClass}>
+                  {titleBar}
+                  <Tabs.List aria-label={tabs.ariaLabel ?? title} className="flex min-w-0 gap-1 overflow-x-auto px-5">
+                    {tabs.items.map((tab) => (
+                      <Tabs.Trigger key={tab.value} value={tab.value} disabled={tab.disabled}
+                        className="shrink-0 whitespace-nowrap rounded-t-md border-b-2 border-transparent px-3 py-2 text-sm text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline focus-visible:-outline-offset-2 focus-visible:outline-[var(--hexui-accent-solid)] disabled:opacity-40 data-[state=active]:border-[var(--hexui-accent-solid)] data-[state=active]:font-medium data-[state=active]:text-[var(--hexui-accent-text)] dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-neutral-100 dark:focus-visible:outline-[var(--hexui-accent-solid-dark)] dark:data-[state=active]:border-[var(--hexui-accent-solid-dark)] dark:data-[state=active]:text-[var(--hexui-accent-text-dark)]">
+                        {tab.label}
+                      </Tabs.Trigger>
+                    ))}
+                  </Tabs.List>
+                </header>
+                {tabs.items.map((tab) => (
+                  <Tabs.Content key={tab.value} value={tab.value} className={`flex-1 data-[state=inactive]:hidden ${bodyClass}`}>
+                    {tab.content}
+                  </Tabs.Content>
+                ))}
+              </Tabs.Root>
+            ) : <>
+              <header className={headerClass}>{titleBar}</header>
+              <div className={bodyClass}>{children}</div>
+            </>}
             {footer && <div className="flex shrink-0 flex-wrap justify-end gap-2 border-t border-neutral-100 px-5 py-3 dark:border-neutral-800">{footer}</div>}
         </AppDialogContent>
       </Dialog.Portal>

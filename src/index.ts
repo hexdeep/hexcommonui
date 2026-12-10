@@ -1,4 +1,5 @@
 export { AppDialog, AppDialogContent } from './AppDialog'
+export type { AppDialogTab, AppDialogTabs } from './AppDialog'
 export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from './Button'
 export { ConfirmDialog, type ConfirmDialogProps } from './ConfirmDialog'
 export { inputClass } from './Input'
